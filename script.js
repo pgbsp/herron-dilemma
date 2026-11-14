@@ -165,9 +165,9 @@ const HISTORIC_CHOICES = {
 const NODES = {
   "1": {
     id: "1",
-    title: "08:30–09:00 • Cavalry Contact near Prairie Grove Church",
+    title: "Arrival",
     body: "Confederate cavalry presses your screens back toward the Illinois River. You’re forming in the prairie.",
-    phase: "08:30–09:00 • Contact near Prairie Grove Church",
+    phase: "First contact",
     choices: [
       { id: "1A", label: "Hold screens, stabilize line",
         desc: "Conserve energy; slower tempo; steadier cohesion.",
