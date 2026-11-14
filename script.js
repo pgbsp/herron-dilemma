@@ -166,15 +166,15 @@ const NODES = {
   "1": {
     id: "1",
     title: "Arrival",
-    body: "Confederate cavalry presses your screens back toward the Illinois River. You’re forming in the prairie.",
+    body: "As you try to cross the Illinois River, you start to be bombarded by Confederate guns. Decide how to proceed.",
     phase: "First contact",
     choices: [
-      { id: "1A", label: "Hold screens, stabilize line",
-        desc: "Conserve energy; slower tempo; steadier cohesion.",
-        effects: s => { s.time -= 0; s.cohesion += 3; s.morale += 1; s.supply -= 2; s.casualties += 40; } },
-      { id: "1B", label: "Push forward to regain ground",
-        desc: "Better initiative; risk cohesion and tempo.",
-        effects: s => { s.time -= 1; s.cohesion -= 4; s.morale += 1; s.supply -= 4; s.casualties += 60; } }
+      { id: "1A", label: "Push through the bombardment",
+        desc: "Higher casualties; risk worsening morale.",
+        effects: s => { s.time -= 0; s.cohesion -= 1; s.morale -= 3; s.supply -= 1; s.casualties += 60; } },
+      { id: "1B", label: "Fall back and find another ford",
+        desc: "Fewer casualties; risk overall strategy.",
+        effects: s => { s.time -= 1; s.cohesion += 3; s.morale += 2; s.supply -= 2; s.casualties += 20; } }
     ],
     next: "2"
   },
