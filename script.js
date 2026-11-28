@@ -180,91 +180,91 @@ const NODES = {
   },
   "2": {
     id: "2",
-    title: "10:00–11:00 • Deploy Artillery opposite the Ridge",
-    body: "Bring up guns across the Illinois River and duel Confederate batteries.",
-    phase: "10:00–11:00 • Artillery Duel",
+    title: "Feeling Things Out",
+    body: "Decide how to use your artillery to assess the situation",
+    phase: "Artillery Duel",
     choices: [
-      { id: "2A", label: "Spread batteries across the front",
-        desc: "Broader coverage; less massed fire.",
-        effects: s => { s.morale += 2; s.time -= 1; s.casualties += 60; s.supply -= 6; } },
-      { id: "2B", label: "Concentrate for counterbattery",
-        desc: "Stronger massed fire; higher exposure per unit.",
-        effects: s => { s.morale += 3; s.time -= 1; s.casualties += 80; s.supply -= 8; } }
+      { id: "2A", label: "Spread a few batteries across the field",
+        desc: "Broader coverage; worsened scouting ability",
+        effects: s => { s.morale += 3; s.time -= 1; s.casualties += 60; s.supply -= 8; } },
+      { id: "2B", label: "Set up one battery to test strength",
+        desc: "Limited coverage; greater scouting ability.",
+        effects: s => { s.morale += 3; s.time -= 1; s.casualties += 40; s.supply -= 4; } }
     ],
     next: "3"
   },
   "3": {
     id: "3",
-    title: "~13:00 • First Assault up the Ridge",
-    body: "Your infantry attacks the slope toward the Confederate crest.",
-    phase: "~13:00 • First Assault",
+    title: "First Assault up the Ridge",
+    body: "You decide to send infantry up the ridge to dislodge the Confederates. Decide how to proceed.",
+    phase: "First Assault",
     choices: [
-      { id: "3A", label: "Commit reserves to thicken the assault",
-        desc: "Heavier push; more losses; tempo slows.",
-        effects: s => { s.cohesion += 6; s.time -= 1; s.casualties += 80; s.morale += 2; s.supply -= 6; } },
-      { id: "3B", label: "Conserve ammunition; steady advance",
-        desc: "Lower immediate losses; cohesion drifts.",
-        effects: s => { s.casualties += 110; s.cohesion -= 4; s.morale += 1; s.supply -= 3; } }
+      { id: "3A", label: "Send up the 20th Wisconsin and 19th Iowa regiments",
+        desc: "Greater casualties; greater chance at success",
+        effects: s => { s.cohesion += 3; s.time -= 1; s.casualties += 120; s.morale -= 1; s.supply -= 6; } },
+      { id: "3B", label: "Send up only the 20th Wisconsin",
+        desc: "Fewer casualties; less chance at success.",
+        effects: s => { s.casualties += 80; s.cohesion += 2; s.morale += 0; s.supply -= 3; } }
     ],
     next: "4"
   },
   "4": {
     id: "4",
-    title: "~14:00–15:00 • Renewed Push & Counterfire",
-    body: "You press again; counterattacks and canister check the advance.",
-    phase: "~14:00–15:00 • Renewed Push",
+    title: "The Second Assault",
+    body: "With the first assault repelled, you decide to push again. Decide how to proceed.",
+    phase: "Second Assault",
     choices: [
-      { id: "4A", label: "Stabilize line; limited counter",
-        desc: "Cohesion steadies; fewer losses.",
-        effects: s => { s.cohesion += 4; s.casualties += 70; s.morale += 2; s.time -= 0; s.supply -= 5; } },
-      { id: "4B", label: "Drive harder to exploit openings",
-        desc: "Greater shock; higher casualties; tempo cost.",
-        effects: s => { s.cohesion -= 2; s.casualties += 100; s.morale += 3; s.time -= 1; s.supply -= 8; } }
+      { id: "4A", label: "Send one regiment, hold another back",
+        desc: "Fewer casualties; less chance at success",
+        effects: s => { s.cohesion += 4; s.casualties += 75; s.morale += 0; s.time -= 0; s.supply -= 5; } },
+      { id: "4B", label: "Send another two regiments up the ridge",
+        desc: "Greater casualties; greater chance at success",
+        effects: s => { s.cohesion -= 1; s.casualties += 120; s.morale -= 2; s.time -= 1; s.supply -= 8; } }
     ],
     next: "5"
   },
   "5": {
     id: "5",
-    title: "~15:00–16:00 • Blunt Arrives North of the Ridge",
-    body: "Blunt’s men arrive on your left, north of the Confederate ridge near Borden House.",
-    phase: "~15:00–16:00 • Blunt on the Left (North of Ridge)",
+    title: "Blunt Arrives",
+    body: "Blunt arrives at the head of his divisions to your relief. Decide how to proceed",
+    phase: "Blunt Arrives",
     choices: [
-      { id: "5A", label: "Shift brigades left to coordinate",
-        desc: "Check flank; center thins slightly.",
-        effects: s => { s.cohesion += 2; s.casualties += 60; s.morale += 1; s.time -= 0; s.supply -= 7; } },
-      { id: "5B", label: "Hold center; accept pressure left",
-        desc: "Center steady; losses rise on the flank.",
-        effects: s => { s.cohesion += 1; s.casualties += 90; s.morale += 0; s.time -= 0; s.supply -= 5; } }
+      { id: "5A", label: "Hold your lines and let your men rest",
+        desc: "Improves morale; risks overall strategy",
+        effects: s => { s.cohesion += 2; s.casualties += 30; s.morale += 4; s.time -= 0; s.supply -= 2; } },
+      { id: "5B", label: "Release a regiment to join Blunt",
+        desc: "Greater casualties; worsens morale",
+        effects: s => { s.cohesion += 1; s.casualties += 85; s.morale -= 2; s.time -= 0; s.supply -= 5; } }
     ],
     next: "6"
   },
   "6": {
     id: "6",
-    title: "Late Afternoon • Ammunition Running Low",
-    body: "Decide whether to husband ammunition or press locally near sunset.",
-    phase: "Late Afternoon • Ammunition Low",
+    title: "A Grim Situation",
+    body: "Blunt's men are engaged in fierce fighting along the western line. Decide how to proceed.",
+    phase: "Blunt's Attack",
     choices: [
-      { id: "6A", label: "Husband ammunition; shorten line",
-        desc: "Lower immediate losses; cohesion improves; tempo slows.",
-        effects: s => { s.casualties += 50; s.cohesion += 4; s.time -= 1; s.morale += 1; s.supply -= 10; } },
-      { id: "6B", label: "Press with bayonet locally",
-        desc: "Higher losses; morale uptick; cohesion variable.",
-        effects: s => { s.casualties += 80; s.morale += 3; s.cohesion -= 1; s.time -= 0; s.supply -= 12; } }
+      { id: "6A", label: "Hold your forces back",
+        desc: "Fewer casualties; much greater risk to overall strategy; lower morale.",
+        effects: s => { s.casualties += 20; s.cohesion -= 1; s.time -= 1; s.morale -= 1; s.supply -= 8; } },
+      { id: "6B", label: "Direct artillery to bombard Confederate line",
+        desc: "Greater risk of casualties; improved morale",
+        effects: s => { s.casualties += 60; s.morale += 2; s.cohesion += 4; s.time -= 0; s.supply -= 10; } }
     ],
     next: "7"
   },
   "7": {
     id: "7",
-    title: "After Dusk • Hold the Field",
-    body: "Night settles. Hold positions or adjust for overnight risk.",
-    phase: "After Dusk • Night Positions",
+    title: "Nightfall",
+    body: "Darkness falls over the battlefield.  Decide how to position your troops.",
+    phase: "Nightfall",
     choices: [
-      { id: "7A", label: "Consolidate & step back to stronger posts",
+      { id: "7A", label: "Camp back across the river",
         desc: "Concedes ground; preserves force.",
-        effects: s => { s.time -= 0; s.morale -= 1; s.cohesion += 2; s.casualties += 40; s.supply -= 5; } },
-      { id: "7B", label: "Hold positions overnight",
+        effects: s => { s.time -= 0; s.morale -= 1; s.cohesion += 2; s.casualties += 20; s.supply -= 5; } },
+      { id: "7B", label: "Set up camp on the field and wait to resume battle",
         desc: "Maintain field; supply remains critical.",
-        effects: s => { s.time -= 0; s.morale += 1; s.supply -= 8; s.casualties += 60; } }
+        effects: s => { s.time -= 0; s.morale += 1; s.supply -= 8; s.casualties += 40; } }
     ],
     next: "END"
   }
